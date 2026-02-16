@@ -21,6 +21,10 @@ const field = {
     type: String,
     default: null,
   },
+  age: {
+    type: Number,
+    default: 1,
+  },
   isRegisterUser: {
     type: Boolean,
     default: true,

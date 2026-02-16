@@ -22,6 +22,13 @@ const BigdataControllers = {
       next(error);
     }
   },
+  insertDataHandler: async (req, res, next) => {
+    try {
+      
+    } catch (error) {
+      next(error);
+    }
+  }
 };
 
 export default BigdataControllers;
