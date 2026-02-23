@@ -1,4 +1,5 @@
 import response from "../../../utils/native.js";
+import readJSON, { readJSONStream } from "../../../utils/readJSON.js";
 import { userDB } from "../modules/users/services/userDB.js";
 
 const BigdataControllers = {
@@ -6,7 +7,9 @@ const BigdataControllers = {
     try {
       console.log("req", req.nativeRequest);
 
-      const users = await userDB.finds({ existence: true, isActivated: true });
+      // const users = await userDB.finds({ existence: true, isActivated: true });
+      const users =await readJSONStream("data/users_1.json");
+      // const users =await readJSON("users_1.json");
   
       response(
         {

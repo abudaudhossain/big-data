@@ -3,3 +3,4 @@ node_modules
 storages/*
 users.json
 users_1.json
+data/*

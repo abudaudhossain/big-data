@@ -5,10 +5,10 @@
 
 import fs from "fs";
 
-const TOTAL_USERS = 10_000_000; // 10 million users
+const TOTAL_USERS = 10; // 10 million users
 const CHUNK_SIZE = 50_000; // write 50k users at a time
 
-const stream = fs.createWriteStream("users_1.json");
+const stream = fs.createWriteStream("test.json");
 
 stream.write("[\n");
 
