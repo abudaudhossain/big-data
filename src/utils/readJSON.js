@@ -1,4 +1,6 @@
 import fs from "fs";
+import readline from "readline";
+import { userDB } from "../v1/app/modules/users/services/userDB.js";
 
 export default async function readJSON(filePath = "") {
     try {
@@ -20,23 +22,24 @@ export async function readJSONStream(filePath = "") {
     try {
 
         console.log("filePath", filePath);
-        const stream = await fs.createReadStream(filePath || "./test.json", {
+        const stream = fs.createReadStream(filePath || "./data/test.json", {
             encoding: "utf-8",
-            highWaterMark: 1024
         });
 
-        stream.on('data', (chunk) => {
-            console.log("chunk", chunk);
-        })
+        const rl = readline.createInterface(stream);
 
-        stream.on('error', (err) => {
-            console.log("Error reading file:", err);
-        })
+        for await (const line of rl){
+            if(!line.trim() || line.trim() === "[" || line.trim() === "]") {
+                console.log("skipping line", line);
+                continue;
+            }; // skip array brackets
 
-        stream.on('end', () => {
-            console.log("Finished reading file");
-            return "Finished reading file";
-        })
+            const user = JSON.parse(line.replace(/,$/, "")); // remove trailing comma
+           const result =await userDB.create(user);
+           console.log("Created user:", result);
+        }
+
+        console.log("Finished reading file");
 
 
     } catch (error) {

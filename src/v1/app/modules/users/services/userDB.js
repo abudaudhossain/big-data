@@ -22,16 +22,7 @@ export const userDB = {
   finds: async (query, filter = {}, startIndex = null, limit = null, sort = {}) => {
 
     const result = await Model.find(query, filter)
-      .populate({
-        path: "role",
-        match: { existence: true },
-        select: ["name", "permissions", " isAdminRole", "modules_permissions"],
-      })
-      .populate({
-        path: "organization",
-        match: { existence: true },
-        select: ["name", "logo"],
-      })
+    
       .skip(startIndex)
       .limit(limit)
       .sort(sort);

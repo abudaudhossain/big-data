@@ -53,6 +53,8 @@ const field = {
 
 const appUserSchema = mongoose.Schema(field, { timestamps: true });
 
+
+
 const User = mongoose.model("User", appUserSchema);
 
 export default User;
