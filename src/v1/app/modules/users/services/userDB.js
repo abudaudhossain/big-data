@@ -23,7 +23,6 @@ export const userDB = {
   finds: async (query, filter = {}, startIndex = null, limit = null, sort = {}) => {
 
     const result = await Model.find(query, filter)
-    
       .skip(startIndex)
       .limit(limit)
       .sort(sort);
