@@ -1,0 +1,2 @@
+in my bigdata api:
+    without any indexing response time : up 2 to 4

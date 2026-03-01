@@ -14,7 +14,7 @@ const CHUNK_SIZE = 500; // write 50k users at a time
 
 // stream.write("[\n");
 
-let id = 472680;
+
 
 function getRandomDate() {
   const start = new Date("2024-01-01T00:00:00Z").getTime();
@@ -59,7 +59,7 @@ async function writeChunk(data) {
     }
   });
 }
-export async function generate() {
+export async function generate(id = 0) {
   try {
     console.log("Starting user generation...");
   

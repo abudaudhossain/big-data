@@ -7,16 +7,26 @@ const BigdataControllers = {
   welcomeHandler: async (req, res, next) => {
     try {
       console.log("req", req.nativeRequest);
+      const { page, limit, age } = req.query;
+      const query = {  
+        status: true,
+        existence: true
+      };
+      if (age) query.age = age;
+      const startIndex = (page - 1) * limit;
+      const users = await userDB.finds(query, {}, startIndex || 0, limit || 10, { name: 1 });
+      const total = await userDB.totalCount(query);
 
-      const users = await userDB.finds({ existence: true, isActivated: true },{}, 0, 10, { name: 1 });
-      // const users =await readJSONStream("./data/test.json");
-      // const users =await readJSON("users_1.json");
-  
       response(
         {
           success: true,
           message: "Data loaded Successful",
-          data: users,
+
+          data: {
+            total,
+            count: users.length,
+            users
+          },
           status: 200,
         },
         req,
@@ -28,12 +38,14 @@ const BigdataControllers = {
   },
   insertDataHandler: async (req, res, next) => {
     try {
-        const result = await generate();
-       response(
+      const totalUsers = await userDB.totalCount({});
+      // const result = await generate(totalUsers);
+      // const count = await userDB.totalCount({});
+      response(
         {
           success: true,
           message: "Data inserted Successful",
-          data: result,
+          data: { count: totalUsers },
           status: 200,
         },
         req,

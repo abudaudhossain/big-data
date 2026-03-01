@@ -53,7 +53,7 @@ const field = {
 
 const appUserSchema = mongoose.Schema(field, { timestamps: true });
 
-
+appUserSchema.index({ name: 1});
 
 const User = mongoose.model("User", appUserSchema);
 

@@ -1,5 +1,6 @@
 import Model from "../models/User.js";
 
+const cash = new Map();
 export const userDB = {
   // Create a new document
   create: async (data) => {
@@ -53,7 +54,14 @@ export const userDB = {
   },
   // Count the total number of documents matching the query
   totalCount: async (query) => {
+    console.log('cash: ',cash)
+    const cacheKey = `user_count_${JSON.stringify(query)}`;
+    const cached = cash.get(cacheKey);
+    if (cached) {
+      return cached;
+    }
     const result = await Model.countDocuments(query);
+    cash.set(cacheKey, result);
     return result;
   },
   // Update a single document by query
