@@ -14,8 +14,11 @@ const BigdataControllers = {
       };
       if (age) query.age = age;
       const startIndex = (page - 1) * limit;
-      const users = await userDB.finds(query, {}, startIndex || 0, limit || 10, { name: 1 });
-      const total = await userDB.totalCount(query);
+      
+      const [users, total] = await Promise.all([
+        userDB.finds(query, {}, startIndex || 0, limit || 10, { name: 1 }),
+        userDB.totalCount(query)
+      ]); 
 
       response(
         {
